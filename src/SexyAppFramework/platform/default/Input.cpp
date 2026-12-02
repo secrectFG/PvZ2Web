@@ -33,6 +33,11 @@
 #include <emscripten.h>
 
 EM_JS(void, WasmStartSoftKeyboard, (), {
+	if (window.PvzSoftKeyboard && typeof window.PvzSoftKeyboard.open === 'function') {
+		window.PvzSoftKeyboard.open(Module);
+		return;
+	}
+
 	var input = document.getElementById('pvz-soft-keyboard');
 	if (!input) return;
 
@@ -133,6 +138,11 @@ EM_JS(void, WasmStartSoftKeyboard, (), {
 });
 
 EM_JS(void, WasmStopSoftKeyboard, (), {
+	if (window.PvzSoftKeyboard && typeof window.PvzSoftKeyboard.close === 'function') {
+		window.PvzSoftKeyboard.close();
+		return;
+	}
+
 	var input = document.getElementById('pvz-soft-keyboard');
 	var state = Module.wasmSoftKeyboardState;
 	if (state) {

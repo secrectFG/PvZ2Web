@@ -456,3 +456,7 @@ build-*/
 
 # Game recordings
 *.dmo
+
+# Local web server save data (keep personal progress out of source control)
+/wasm/portable/server-saves/
+/wasm/portable/properties/

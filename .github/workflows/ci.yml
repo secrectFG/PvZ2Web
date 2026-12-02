@@ -817,18 +817,22 @@ jobs:
       with:
         name: pvz-portable-wasm
         path: |
-          build-wasm/pvz-portable.html
-          build-wasm/pvz-portable.js
-          build-wasm/pvz-portable.wasm
+          build-wasm/*.html
+          build-wasm/*.js
+          build-wasm/*.wasm
+          build-wasm/*.css
+          build-wasm/*.png
+          build-wasm/*.webmanifest
+          build-wasm/*.py
+          build-wasm/*.command
+          build-wasm/README.md
 
     # Staged only when a deployment will actually happen (tag push or manual run)
     - name: Prepare GitHub Pages Artifact
       if: github.ref_type == 'tag' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
       run: |
         mkdir -p pages
-        cp build-wasm/pvz-portable.html build-wasm/pvz-portable.js build-wasm/pvz-portable.wasm pages/
-        # Land /PvZ-Portable/ on the game page directly
-        printf '<!doctype html><meta http-equiv="refresh" content="0; url=pvz-portable.html">\n' > pages/index.html
+        cp build-wasm/*.html build-wasm/*.js build-wasm/*.wasm build-wasm/*.css build-wasm/*.png build-wasm/*.webmanifest pages/
 
     - name: Upload GitHub Pages Artifact
       if: github.ref_type == 'tag' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')

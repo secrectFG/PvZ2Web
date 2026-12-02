@@ -129,6 +129,24 @@ Download the unsigned IPA from [Releases](https://github.com/wszqkzqk/PvZ-Portab
 
 To self-host the WebAssembly build, download the WASM archive from [Releases](https://github.com/wszqkzqk/PvZ-Portable/releases) and serve it over HTTP (for example, `python3 -m http.server`). Opening the `.html` file directly via `file://` will not work due to browser security restrictions.
 
+### 本地网页版与代码同步
+
+后续仅修改本仓库，再用发布脚本更新游戏目录；每次发布先完整备份。操作与回滚命令见 [发布与回滚文档](docs/发布与回滚.md)。独立验证游戏使用 8082 端口，常用游戏使用 8081。
+
+本地网页版的修改已放入 [`wasm/portable/`](wasm/portable/)，包括启动页、iPad 软键盘、横屏隐藏工具栏、PWA 图标和服务器存档同步。
+
+```sh
+python3 wasm/portable/serve.py --no-open
+```
+
+打开 `http://127.0.0.1:8081/`。可选择原游戏资源文件夹 `/Users/fgmac/games/pvz-portable`，也可以自行将 `main.pak` 和 `properties/` 放到 `wasm/portable/` 以自动加载资源。游戏资源、个人 `server-saves/`、备份和缓存未从本地运行目录复制过来。使用和存档说明见 [`wasm/portable/README.md`](wasm/portable/README.md)。
+
+`wasm/portable/pvz-portable.js` 与 `.wasm` 是本机正在使用的 **0.2.7 配套运行文件**，保留键盘桥接及 IDBFS 支持。当时的冒险模式崩溃通过更换运行文件规避，没有对应的 C++ 引擎修复。仓库当前 C++ 源码重新构建出的引擎不等同于这组 0.2.7 文件，冒险模式仍需单独验证。
+
+源码模板 `wasm/shell.html`、Emscripten 键盘接口、CMake 和 CI 打包流程也已接入这些网页修改。运行 `./wasm/build-wasm.sh --deps` 后，`build-wasm/` 将包含首页、全部前端依赖及存档服务器；使用 `python3 build-wasm/serve.py --no-open` 启动。GitHub Pages 等静态托管仍可使用本机存档，服务器同步需要运行 Python 服务。
+
+验证服务器存档：`cd wasm/portable && python3 -m unittest -v test_server_saves.py`。
+
 ---
 
 ## Save Data & Conversion Tools

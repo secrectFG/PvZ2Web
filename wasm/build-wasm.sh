@@ -12,8 +12,9 @@
 #   build-wasm/pvz-portable.wasm  — WebAssembly binary
 #
 # To serve locally:
-#   python3 -m http.server 8080 --directory build-wasm
-#   Then open http://localhost:8080/pvz-portable.html
+#   python3 build-wasm/serve.py --no-open
+#   Then open http://localhost:8081/
+#   The build also includes the launcher assets and server-save support.
 
 set -euo pipefail
 
@@ -102,5 +103,7 @@ echo "  ${BUILD_DIR}/pvz-portable.js"
 echo "  ${BUILD_DIR}/pvz-portable.wasm"
 echo ""
 echo "To test locally:"
-echo "  python3 -m http.server 8080 --directory ${BUILD_DIR}"
-echo "  Then open http://localhost:8080/pvz-portable.html"
+echo "  python3 ${BUILD_DIR}/serve.py --no-open"
+echo "  Then open http://localhost:8081/"
+echo "  Place main.pak and properties/ in ${BUILD_DIR} for automatic resource loading."
+echo "  You can also import resources from the game page."

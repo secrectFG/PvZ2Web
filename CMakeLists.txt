@@ -203,6 +203,39 @@ if(EMSCRIPTEN)
 		"SHELL:--shell-file ${CMAKE_CURRENT_SOURCE_DIR}/wasm/shell.html"
 	)
 	set_target_properties(pvz-portable PROPERTIES SUFFIX ".html")
+
+	# Ship the launcher, touch controls and save server beside the generated engine.
+	# configure_file also refreshes changed assets on an incremental build.
+	set(PVZP_WEB_ASSETS
+		pvz-launcher.js
+		pvz-input.js
+		pvz-input.css
+		pvz-controls.js
+		pvz-controls.css
+		pvz-server-saves.js
+		jszip.min.js
+		manifest.webmanifest
+		apple-touch-icon.png
+		icon-512.png
+		serve.py
+		server_saves.py
+		test_server_saves.py
+		启动游戏服务器.command
+		README.md
+	)
+	foreach(PVZP_WEB_ASSET IN LISTS PVZP_WEB_ASSETS)
+		configure_file(
+			"${CMAKE_CURRENT_SOURCE_DIR}/wasm/portable/${PVZP_WEB_ASSET}"
+			"${CMAKE_CURRENT_BINARY_DIR}/${PVZP_WEB_ASSET}"
+			COPYONLY
+		)
+	endforeach()
+	add_custom_command(TARGET pvz-portable POST_BUILD
+		COMMAND ${CMAKE_COMMAND} -E copy_if_different
+			"$<TARGET_FILE:pvz-portable>"
+			"${CMAKE_CURRENT_BINARY_DIR}/index.html"
+		VERBATIM
+	)
 else()
 	target_link_libraries(pvz-portable PRIVATE
 		PNG::PNG
